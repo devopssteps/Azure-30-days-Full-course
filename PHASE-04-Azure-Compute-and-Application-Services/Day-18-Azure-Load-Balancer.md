@@ -49,4 +49,5 @@ With load balancing:
 The load balancer distributes traffic across healthy backend instances.
 
 ---
-
+# HANDS-ON DEMO
+Follow the video
