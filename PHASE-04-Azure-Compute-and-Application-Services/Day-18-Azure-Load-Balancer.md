@@ -52,7 +52,7 @@ The load balancer distributes traffic across healthy backend instances.
 # HANDS-ON DEMO
 Follow the video
 
-# Script that I used to create multiple VM 
+### Script that I used to create multiple VM 
 ```sh
 #!/bin/bash
 
