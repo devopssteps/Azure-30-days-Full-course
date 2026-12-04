@@ -31,6 +31,203 @@
                    v
                Container
 ```
+![Image](https://images.openai.com/static-rsc-4/HWz-1nf3Ye83KrRbzR8iIume9IPrmWtgKx-ZqTAaaGwtTHiHy0E13Sk98XSMCoFu57oqTTuM9Chn_auno-mqe20msmkRDJGHC_fpnwZcZRDqhRlLgS0IsC9V2Y2NMddyGqvgiN3i538zg_X0fbzjxCjH5pqPSFdLMO8w2pHrtHIKCKU8tkIyC5nB8SAihe5Z?purpose=fullsize)
+
+---
+## What is Docker?
+
+Docker allows us to package an application together with its dependencies into a **container image**.
+
+Traditional deployment:
+
+```text
+Application
+   +
+Dependencies
+   +
+Runtime
+   +
+Configuration
+        |
+        v
+      Server
+```
+
+Docker:
+
+```text
+       Docker Image
+   +-------------------+
+   | Application       |
+   | Dependencies      |
+   | Runtime           |
+   | Configuration     |
+   +-------------------+
+            |
+            v
+        Container
+```
+
+### Image
+
+An image is the packaged template.
+
+```text
+Docker Image
+     |
+     +---- Application
+     +---- Libraries
+     +---- Runtime
+```
+
+### Container
+
+A container is a running instance of that image.
+
+```text
+Image
+  |
+  +---- Container 1
+  |
+  +---- Container 2
+  |
+  +---- Container 3
+```
+
+---
+
+# 3. Docker Workflow
+
+```text
+Dockerfile
+    |
+    | docker build
+    v
+Docker Image
+    |
+    | docker run
+    v
+Container
+```
+
+In Azure:
+
+```text
+Dockerfile
+    |
+    v
+Docker Image
+    |
+    | docker tag
+    v
+Azure Container Registry
+    |
+    | docker push
+    v
+Image stored in Azure
+    |
+    | docker pull
+    v
+Docker Host / Azure Service
+    |
+    v
+Container
+```
+
+> "ACR is basically the place where Azure stores your private container images."
+
+---
+
+## 4. What is Azure Container Registry?
+**Azure Container Registry (ACR)** is Microsoft's managed private container registry service.
+
+It allows you to:
+
+* Store Docker images
+* Manage image repositories
+* Manage image tags
+* Push images
+* Pull images
+* Integrate with Azure services
+* Secure private container images
+
+Think about Docker Hub:
+
+```text
+Docker Hub
+     |
+     v
+Container Images
+```
+
+ACR:
+
+```text
+Azure
+  |
+  v
+Azure Container Registry
+  |
+  +---- Repository 1
+  |       |
+  |       +---- Image:v1
+  |       +---- Image:v2
+  |
+  +---- Repository 2
+          |
+          +---- Image:v1
+```
+
+---
+# 5. ACR Registry vs Repository vs Image vs Tag
+
+This is worth explaining because beginners often get confused.
+
+Suppose your registry is:
+
+```text
+myacr.azurecr.io
+```
+
+Repository:
+
+```text
+myapp
+```
+
+Image:
+
+```text
+myapp
+```
+
+Tag:
+
+```text
+v1
+```
+
+Complete image reference:
+
+```text
+myacr.azurecr.io/myapp:v1
+```
+
+Break it down:
+
+```text
+myacr.azurecr.io
+       |
+       +---- Registry
+
+myapp
+       |
+       +---- Repository
+
+v1
+       |
+       +---- Tag
+```
 
 
 ## 🛠️ HANDS-ON DEMO
