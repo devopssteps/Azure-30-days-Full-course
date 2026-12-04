@@ -373,9 +373,6 @@ CPU:
 Memory:
 1 GiB
 ```
-
-> "This is just a demonstration workload. Don't allocate unnecessary CPU and memory for a simple web container."
-
 ---
 
 
