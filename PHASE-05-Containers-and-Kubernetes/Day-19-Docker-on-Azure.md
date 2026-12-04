@@ -33,9 +33,9 @@
 ```
 
 
-# 🛠️ HANDS-ON DEMO
+## 🛠️ HANDS-ON DEMO
 
-## Step 1 — Check Docker
+### Step 1 — Check Docker
 
 Start with:
 
@@ -47,7 +47,7 @@ docker --version
 
 ---
 
-## 8. Step 2 — Create a Simple Application
+### Step 2 — Create a Simple Application
 
 ```text
 azure-docker-demo/
@@ -73,7 +73,7 @@ Example `index.html`:
 
 ---
 
-## 9. Step 3 — Create Dockerfile
+### Step 3 — Create Dockerfile
 
 ```dockerfile
 FROM nginx:latest
@@ -83,7 +83,7 @@ COPY index.html /usr/share/nginx/html/index.html
 EXPOSE 80
 ```
 
-# 10. Step 4 — Build Docker Image
+### Step 4 — Build Docker Image
 
 Run:
 
@@ -91,7 +91,7 @@ Run:
 docker build -t azure-docker-demo:v1 .
 ```
 
-## 11. Step 5 — Run Container Locally
+### Step 5 — Run Container Locally
 
 Run:
 
@@ -107,7 +107,7 @@ http://localhost:8080
 
 ---
 
-# 12. Step 6 — Create Azure Container Registry
+### Step 6 — Create Azure Container Registry
 
 **Azure Portal → Seach → Container Registry**
 
@@ -134,7 +134,7 @@ devopsstepsacr2026.azurecr.io
 
 ---
 
-# 13. Step 7 — Choose ACR SKU
+### Step 7 — Choose ACR SKU
 
 ### Basic
 
@@ -159,7 +159,7 @@ Useful when you need advanced enterprise capabilities such as geo-replication an
 
 ---
 
-# 14. Step 8 — Create the Registry
+### Step 8 — Create the Registry
 
 After deployment:
 
@@ -179,7 +179,7 @@ devopsstepsacr2026.azurecr.io
 
 ---
 
-# 15. Step 9 — Login to ACR
+### Step 9 — Login to ACR
 
 Using Azure CLI:
 
@@ -201,5 +201,227 @@ Login Succeeded
 
 ---
 
+### Step 10 — Tag Docker Image
 
+```bash
+docker tag azure-docker-demo:v1 devopsstepsacr2026.azurecr.io/azure-docker-demo:v1
+```
+
+### Step 11 — PUSH Docker Image to Azure
+
+```bash
+docker push devopsstepsacr2026.azurecr.io/azure-docker-demo:v1
+```
+
+### Step 12 — Verify in Azure Portal
+
+Go to:
+
+**Container Registry → Repositories**
+
+### Step 13 — PULL Docker Image
+
+First remove the local image.
+
+```bash
+docker rmi devopsstepsacr2026.azurecr.io/azure-docker-demo:v1
+```
+
+Then pull:
+
+```bash
+docker pull devopsstepsacr2026.azurecr.io/azure-docker-demo:v1
+```
+
+### Step 14 — Run the Pulled Image
+
+Run:
+
+```bash
+docker run -d -p 8081:80 \
+  --name azure-acr-demo \
+  devopsstepsacr2026.azurecr.io/azure-docker-demo:v1
+```
+
+Open:
+
+```text
+http://localhost:8081
+```
+## Diagram
+
+```text
+                   LOCAL MACHINE
+                        |
+                        |
+                  Dockerfile
+                        |
+                        | docker build
+                        v
+                  Docker Image
+                   myapp:v1
+                        |
+                        | docker tag
+                        v
+        +-------------------------------+
+        | Azure Container Registry      |
+        |                               |
+        | myacr.azurecr.io              |
+        |                               |
+        |  myapp:v1                     |
+        +---------------+---------------+
+                        |
+                        | docker pull
+                        v
+                  Docker Host
+                        |
+                        v
+                    Container
+```
+
+> **Build → Tag → Login → Push → Pull → Run**
+
+---
+### Docker Commands Cheat Sheet
+
+Give your students this:
+
+```bash
+# Check Docker
+docker --version
+
+# Build image
+docker build -t azure-docker-demo:v1 .
+
+# List images
+docker images
+
+# Run container
+docker run -d -p 8080:80 azure-docker-demo:v1
+
+# Login to Azure
+az login
+
+# Login to ACR
+az acr login --name <ACR_NAME>
+
+# Tag image
+docker tag azure-docker-demo:v1 \
+<ACR_NAME>.azurecr.io/azure-docker-demo:v1
+
+# Push image
+docker push \
+<ACR_NAME>.azurecr.io/azure-docker-demo:v1
+
+# Pull image
+docker pull \
+<ACR_NAME>.azurecr.io/azure-docker-demo:v1
+
+# Run pulled image
+docker run -d -p 8081:80 \
+<ACR_NAME>.azurecr.io/azure-docker-demo:v1
+```
+
+---
+
+### Why ACR Is Important
+
+> "ACR itself doesn't run your container. ACR stores your container images."
+
+```text
+             ACR
+              |
+        Stores Image
+              |
+              v
+     +----------------+
+     | Docker Image   |
+     +----------------+
+              |
+        Other Azure
+        Services
+              |
+      +-------+-------+
+      |       |       |
+     AKS   Container  Container
+           Apps       Instances
+```
+
+### ACR vs Docker Hub
+
+| Feature                    | Docker Hub | Azure Container Registry             |
+| -------------------------- | ---------- | ------------------------------------ |
+| Container registry         | ✅          | ✅                                    |
+| Public images              | ✅          | ✅                                    |
+| Private images             | ✅          | ✅                                    |
+| Azure integration          | Limited    | ⭐ Excellent                          |
+| Azure identity integration | —          | ✅                                    |
+| Enterprise Azure workloads | Good       | ⭐ Excellent                          |
+| Private Azure networking   | —          | ✅ with appropriate SKU/configuration |
+
+---
+### Common Errors 
+
+### Error 1 — Login failed
+
+```text
+docker push
+unauthorized
+```
+
+Check:
+
+```bash
+az login
+```
+
+Then:
+
+```bash
+az acr login --name <ACR_NAME>
+```
+
+---
+
+### Error 2 — Wrong image name
+
+Wrong:
+
+```text
+docker push azure-docker-demo:v1
+```
+
+Correct:
+
+```text
+docker push <ACR_NAME>.azurecr.io/azure-docker-demo:v1
+```
+
+---
+
+### Error 3 — Repository doesn't exist
+
+Usually pushing the correctly tagged image creates the repository automatically.
+
+Check the image:
+
+```bash
+docker images
+```
+
+and verify the tag:
+
+```text
+<ACR_NAME>.azurecr.io/azure-docker-demo:v1
+```
+
+---
+
+### Error 4 — ACR authentication/authorization
+
+If the registry is using Azure identity-based access, the identity needs appropriate permissions to pull/push images.
+
+For a simple lab, `az acr login` is enough when the signed-in identity has the required access.
+
+---
 
