@@ -1,36 +1,5 @@
-# Docker on Azure
+# Day 19: Docker on Azure
 
-```sh
-              YOUR COMPUTER
-                   |
-                   |
-             Docker Build
-                   |
-                   v
-             Docker Image
-             myapp:v1
-                   |
-                   | docker tag
-                   v
-        +----------------------+
-        | Azure Container      |
-        | Registry             |
-        |                      |
-        | myacr.azurecr.io     |
-        |                      |
-        |  └── myapp           |
-        |       ├── v1         |
-        |       └── latest     |
-        +----------+-----------+
-                   |
-             docker pull
-                   |
-                   v
-              Docker Host
-                   |
-                   v
-               Container
-```
 ![Image](https://images.openai.com/static-rsc-4/HWz-1nf3Ye83KrRbzR8iIume9IPrmWtgKx-ZqTAaaGwtTHiHy0E13Sk98XSMCoFu57oqTTuM9Chn_auno-mqe20msmkRDJGHC_fpnwZcZRDqhRlLgS0IsC9V2Y2NMddyGqvgiN3i538zg_X0fbzjxCjH5pqPSFdLMO8w2pHrtHIKCKU8tkIyC5nB8SAihe5Z?purpose=fullsize)
 
 ---
@@ -228,7 +197,38 @@ v1
        |
        +---- Tag
 ```
-
+## Diagram of today's demo
+```sh
+              YOUR COMPUTER
+                   |
+                   |
+             Docker Build
+                   |
+                   v
+             Docker Image
+             myapp:v1
+                   |
+                   | docker tag
+                   v
+        +----------------------+
+        | Azure Container      |
+        | Registry             |
+        |                      |
+        | myacr.azurecr.io     |
+        |                      |
+        |  └── myapp           |
+        |       ├── v1         |
+        |       └── latest     |
+        +----------+-----------+
+                   |
+             docker pull
+                   |
+                   v
+              Docker Host
+                   |
+                   v
+               Container
+```
 
 ## 🛠️ HANDS-ON DEMO
 
