@@ -374,6 +374,373 @@ Memory:
 1 GiB
 ```
 ---
+### 14. Step 7 — Environment Variables
+
+Environment variables allow you to pass configuration into a container without rebuilding the image.
+
+For example:
+
+```text
+APP_NAME=Azure-ACI-Demo
+ENVIRONMENT=Production
+VERSION=1.0
+```
+
+Architecture:
+
+```text
+ACI
+ |
+ +---- Container
+       |
+       +---- APP_NAME
+       +---- ENVIRONMENT
+       +---- VERSION
+```
+
+> "Instead of hardcoding configuration inside our Docker image, we can inject configuration through environment variables when the container starts."
+
+---
+
+### 15. Environment Variables Hands-On
+
+Add:
+
+```text
+APP_NAME
+Azure ACI Demo
+
+ENVIRONMENT
+Production
+
+VERSION
+1.0
+```
+
+Depending on your application, the container can read these values.
+
+For example, a Node.js application could use:
+
+```javascript
+process.env.APP_NAME
+```
+
+Python:
+
+```python
+import os
+
+app_name = os.environ.get("APP_NAME")
+```
+
+---
+### 16. ⚠️ Important Security Point
+
+Don't put passwords or secrets directly into normal environment variables in a production application.
+
+> "Environment variables are convenient for configuration, but sensitive values such as passwords, API keys and secrets should be handled through appropriate secret-management mechanisms."
+
+---
+### 17. Step 8 — Networking
+
+In the networking configuration, select:
+
+**Public**
+
+for this hands-on demo.
+
+Then:
+
+```text
+DNS name label:
+devopssteps-aci-demo
+```
+
+Your container can then receive a public endpoint such as:
+
+```text
+http://devopssteps-aci-demo.<region>.azurecontainer.io
+```
+
+The exact FQDN will depend on Azure and your chosen DNS label.
+
+---
+### 18. Port Configuration
+
+Our NGINX container listens on:
+
+```text
+80
+```
+
+Configure:
+
+```text
+Port:
+80
+
+Protocol:
+TCP
+```
+
+Architecture:
+
+```text
+Internet
+   |
+   | HTTP :80
+   v
+ACI Public IP / FQDN
+   |
+   v
+Container :80
+   |
+   v
+NGINX
+```
+
+---
+
+### 19. Step 9 — Review + Create
+
+Click:
+
+**Review + Create**
+
+Then:
+
+**Create**
+
+Wait for deployment.
+
+You should get:
+
+```text
+Deployment complete
+```
+
+---
+
+### 20. Step 10 — Find Public IP / FQDN
+
+Open:
+
+**Container Instance → Overview**
+
+You'll see information such as:
+
+```text
+State:
+Running
+
+IP address:
+xxx.xxx.xxx.xxx
+
+FQDN:
+your-container.region.azurecontainer.io
+```
+
+---
+### 21. Step 11 — Test From Browser
+
+Open:
+
+```text
+http://<PUBLIC-IP>
+```
+
+or:
+
+```text
+http://<FQDN>
+```
+
+You should see:
+
+```text
+Hello from Azure Container Instances!
+
+Docker Container Running on Azure
+```
+---
+
+### 22. Explain the Complete Flow
+
+```text
+              LOCAL MACHINE
+                   |
+                   |
+              Docker Build
+                   |
+                   v
+              Docker Image
+                   |
+                   | Push
+                   v
+          Azure Container Registry
+                   |
+                   | Pull
+                   v
+          Azure Container Instances
+                   |
+                   v
+               Container
+                   |
+                   v
+             Public Endpoint
+                   |
+                   v
+               Browser
+```
+
+> **"This is the complete Docker-to-Azure container workflow."**
+
+---
+# 23. Hands-On — Environment Variable Demo
+
+You can inspect the container:
+
+```bash
+az container show \
+  --resource-group rg-azure-container-demo \
+  --name aci-web-demo
+```
+
+To see the container logs:
+
+```bash
+az container logs \
+  --resource-group rg-azure-container-demo \
+  --name aci-web-demo
+```
+
+This is useful if your application prints environment/configuration information during startup.
+
+---
+
+### 24. Hands-On — Execute Command Inside Container
+
+You can use:
+
+```bash
+az container exec \
+  --resource-group rg-azure-container-demo \
+  --name aci-web-demo \
+  --exec-command "/bin/sh"
+```
+
+
+```bash
+hostname
+```
+
+and:
+
+```bash
+env
+```
+
+You can show the environment variables:
+
+```text
+APP_NAME=Azure-ACI-Demo
+ENVIRONMENT=Production
+VERSION=1.0
+```
+
+---
+### 25. Container Logs
+
+**Container Instance → Containers → Logs**
+
+```text
+Starting nginx...
+Listening on port 80
+```
+
+> "When a container doesn't work, logs are usually one of the first places we should check."
+
+---
+
+### 26. Container Networking Explained
+
+### Public networking
+
+```text
+Internet
+   |
+   v
+Public IP/FQDN
+   |
+   v
+ACI
+   |
+   v
+Container
+```
+
+Useful for:
+
+* Demo applications
+* Public APIs
+* Testing
+* Simple web applications
+
+### Private networking
+
+For more advanced scenarios, ACI can be integrated with Azure virtual networks.
+
+Architecture:
+
+```text
+Azure VNet
+   |
+   +----------------------+
+   |                      |
+   v                      v
+Private ACI           Other Azure
+Container             Resources
+```
+
+> "In production, you may not want every container directly exposed to the Internet. Private networking can be used when the architecture requires internal communication."
+
+---
+
+### 27. Container Group
+
+ACI supports **container groups**.
+
+For example:
+
+```text
+Container Group
+       |
+       +---- NGINX
+       |
+       +---- Application
+       |
+       +---- Sidecar
+```
+
+Containers in a group can share certain resources and networking characteristics.
+
+A practical example:
+
+```text
+          Container Group
+                |
+       +--------+--------+
+       |                 |
+       v                 v
+   Application        Sidecar
+    Container          Container
+```
+
+For today's lab, however, use **one container** to keep the deployment simple.
+
+---
+
+
 
 
 
