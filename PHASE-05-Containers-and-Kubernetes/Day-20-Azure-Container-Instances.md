@@ -740,12 +740,236 @@ For today's lab, however, use **one container** to keep the deployment simple.
 
 ---
 
+### 28. ACI vs ACR — Students Must Understand This
 
+### ACR
 
+**Stores the image.**
 
+```text
+ACR
+ |
+ +---- nginx:v1
+ +---- app:v1
+ +---- app:v2
+```
 
+### ACI
 
+**Runs the container.**
 
+```text
+ACI
+ |
+ +---- Container
+        |
+        +---- app:v1
+```
 
+Simple memory trick:
+
+> **ACR = Registry**
+> **ACI = Instance**
+
+Or:
+
+> **ACR stores. ACI runs.**
+
+Put this on screen:
+
+```text
+ACR = STORE 📦
+ACI = RUN 🚀
+```
+
+---
+
+### 29. ACR → ACI Architecture
+
+```text
+                         INTERNET
+                            |
+                            v
+                     Public IP / FQDN
+                            |
+                            v
+              +-------------------------+
+              | Azure Container         |
+              | Instances (ACI)         |
+              |                         |
+              |  +-------------------+  |
+              |  | Docker Container  |  |
+              |  |                   |  |
+              |  | NGINX             |  |
+              |  | Port 80           |  |
+              |  +-------------------+  |
+              +-----------^-------------+
+                          |
+                          | Pull Image
+                          |
+              +-----------+-------------+
+              | Azure Container         |
+              | Registry (ACR)          |
+              |                         |
+              | azure-aci-demo:v1       |
+              +-------------------------+
+```
+
+---
+# 30. 🧪 CLI Version 
+
+```bash
+az container create \
+  --resource-group rg-azure-container-demo \
+  --name aci-web-demo \
+  --image devopsstepsacr2026.azurecr.io/azure-aci-demo:v1 \
+  --registry-login-server devopsstepsacr2026.azurecr.io \
+  --registry-username <username> \
+  --registry-password <password> \
+  --dns-name-label devopssteps-aci-demo \
+  --ports 80 \
+  --cpu 1 \
+  --memory 1
+```
+
+**Important:** For a production workflow, don't hardcode registry passwords in shell history/scripts. Prefer Azure identity-based authentication where supported.
+
+---
+### 31. 🚨 Troubleshooting Section
+
+## Problem 1 — Container is not running
+
+Check:
+
+```bash
+az container show \
+  --resource-group rg-azure-container-demo \
+  --name aci-web-demo
+```
+
+Look at:
+
+```text
+instanceView
+```
+
+---
+
+## Problem 2 — Application not opening
+
+Check:
+
+### Is container running?
+
+```text
+Running
+```
+
+### Is port 80 exposed?
+
+```text
+80/TCP
+```
+
+### Is application actually listening on port 80?
+
+Check logs.
+
+---
+
+## Problem 3 — Image pull failure
+
+Check:
+
+```text
+ACR login server
+Image name
+Tag
+Authentication
+```
+
+For example:
+
+```text
+Correct:
+
+devopsstepsacr2026.azurecr.io/azure-aci-demo:v1
+```
+
+Not:
+
+```text
+azure-aci-demo:v1
+```
+
+ACI needs access to the private ACR image.
+
+---
+### 32. 💰 Cost / Cleanup
+
+After finishing:
+
+```text
+Resource Group
+     |
+     +---- ACI
+     +---- Public IP
+     +---- Networking
+     +---- Other resources
+```
+
+If everything was created specifically for the lab, deleting the resource group is the easiest cleanup:
+
+```bash
+az group delete \
+  --name rg-azure-container-demo \
+  --yes \
+  --no-wait
+```
+
+**Don't run this if the resource group contains other resources you need.**
+
+---
+### 33. 🎯 Final Summary
+
+```text
+ACI
+ |
+ +---- Serverless-ish container execution
+ |
+ +---- No VM management
+ |
+ +---- Simple container deployment
+ |
+ +---- Environment variables
+ |
+ +---- Networking
+ |
+ +---- Public/private scenarios
+ |
+ +---- Container groups
+```
+
+Then:
+
+### Remember:
+
+**ACR**
+
+> Stores Docker images.
+
+**ACI**
+
+> Runs Docker containers.
+
+**AKS**
+
+> Orchestrates containers with Kubernetes.
+
+**Azure Container Apps**
+
+> Provides a higher-level managed application platform for containers.
+
+---
 
 
