@@ -150,8 +150,6 @@ Azure Container Registry
 ---
 # 5. ACR Registry vs Repository vs Image vs Tag
 
-This is worth explaining because beginners often get confused.
-
 Suppose your registry is:
 
 ```text
