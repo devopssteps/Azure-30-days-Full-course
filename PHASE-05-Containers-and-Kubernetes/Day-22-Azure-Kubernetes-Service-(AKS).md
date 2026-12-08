@@ -94,6 +94,7 @@ Same way we can add networkig:
 az provider register --namespace Microsoft.Network
 ```
 ---
+## Create AKS Using Azure Portal
 ### Step-3: Create AKS Using Azure Portal
 
 Go to:
