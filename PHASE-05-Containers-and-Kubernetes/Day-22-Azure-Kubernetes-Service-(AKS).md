@@ -1,6 +1,6 @@
 Day-22: Azure Kubernetes Service (AKS)
 
-# 17. Hands-On Project
+# Hands-On Project
 
 ```text
 Azure Portal / Azure CLI
@@ -31,7 +31,7 @@ Azure Portal / Azure CLI
 ```
 ---
 
-# 18. Hands-On Part 1 — Prerequisites
+### Step-1 — Prerequisites
 
 we need:
 
@@ -71,7 +71,7 @@ kubectl version --client
 
 ---
 
-# 19. Hands-On Part 2 — Register Required Provider
+### Step-2 — Register Required Provider
 
 For a new subscription, Kubernetes-related Azure resource providers may need to be registered.
 
@@ -93,65 +93,17 @@ Same way we can add networkig:
 ```bash
 az provider register --namespace Microsoft.Network
 ```
-
 ---
-# 20. Hands-On Part 3 — Create a Resource Group
-
-Choose a region that supports the AKS configuration we plan to use.
-
-```bash
-az group create \
-  --name rg-aks-demo \
-  --location eastus
-```
-
-Check:
-
-```bash
-az group list \
-  --output table
-```
-
----
-
-# 21. Hands-On Part 4 — Create Your First AKS Cluster
-
-```bash
-az aks create \
-  --resource-group rg-aks-demo \
-  --name aks-demo \
-  --node-count 1 \
-  --generate-ssh-keys
-```
-
-
-```text
-az aks create
-      |
-      v
-Azure provisions
-      |
-      +── Managed Control Plane
-      |
-      +── Node Pool
-              |
-              └── Worker Node
-```
-
-⚠️ **Important:** AKS can create billable resources. Always check your current Azure pricing and selected VM/node configuration, and clean up the lab afterward.
-
----
-
-# 22. Alternative: Create AKS Using Azure Portal
+### Step-3: Create AKS Using Azure Portal
 
 Go to:
 
 ```text
 Azure Portal
     ↓
-Create a Resource
+Go to Search Bar and type aks
     ↓
-Kubernetes Service
+Now select Azure Kubernetes Service (AKS) - This will be available under Market place
     ↓
 Create
 ```
@@ -167,13 +119,7 @@ aks-demo
 
 Region:
 Choose your preferred supported region
-```
 
-For a this demo, we choose a small node configuration that is valid and available in the selected region.
-
-Most important:
-
-```text
 Kubernetes Version
 Node Size
 Node Count
@@ -181,12 +127,10 @@ Node Pools
 Networking
 Authentication
 ```
-
-> "আজকে আমরা basic AKS cluster তৈরি করছি। পরবর্তী AKS lessons-এ networking, multiple node pools, autoscaling, ingress এবং production configuration নিয়ে কাজ করব।"
-
 ---
+Now we see everything from Azure web console
 
-# 23. Hands-On Part 5 — Connect to the AKS Cluster
+### Step-4 — Connect to the AKS Cluster - Work form local pc
 
 After the cluster is created:
 
@@ -215,7 +159,7 @@ Our first AKS cluster is working.
 
 ---
 
-# 24. Hands-On Part 6 — Explore the Cluster
+### Step-5 — Explore the Cluster
 
 Check nodes:
 
@@ -233,7 +177,7 @@ kubectl get pods \
 we can now see Kubernetes system components running in the cluster.
 
 ---
-# 25. Hands-On Part 7 — Deploy Your First Application
+# Step-6 — Deploy Your First Application
 
 Now deploy NGINX.
 
@@ -311,7 +255,7 @@ nginx-deployment-yyyyy   Running
 
 ---
 
-# 26. Hands-On Part 8 — Create a Service
+### Step-7 — Create a Service
 
 Create:
 
@@ -390,7 +334,7 @@ Browser
 ```
 
 ---
-# 27. Demonstrate Scaling
+### Step-8: Demonstrate Scaling
 
 Run:
 
@@ -418,7 +362,7 @@ Deployment
 
 ---
 
-# 28. Demonstrate Self-Healing
+### Step-9: Demonstrate Self-Healing
 
 Delete one Pod:
 
@@ -452,7 +396,7 @@ This is a real-world demonstration.
 
 ---
 
-# 29. Hands-On Part 9 — Useful Commands
+### Step-10: Useful Commands
 
 ### Nodes
 
@@ -498,7 +442,7 @@ kubectl logs <pod-name>
 
 ---
 
-# 30. Architecture Summary
+### Step-11: Architecture Summary
 
 ```text
                          Azure
@@ -543,8 +487,57 @@ Containers
 ```
 
 ---
+## AKS cluster create from commandline
 
-# 31. AKS vs ACI vs Container Apps
+### Step-1 — Create a Resource Group
+
+Choose a region that supports the AKS configuration we plan to use.
+
+```bash
+az group create \
+  --name rg-aks-demo \
+  --location eastus
+```
+
+Check:
+
+```bash
+az group list \
+  --output table
+```
+
+---
+
+### Step-2 — Create Your First AKS Cluster
+
+```bash
+az aks create \
+  --resource-group rg-aks-demo \
+  --name aks-demo \
+  --node-count 1 \
+  --generate-ssh-keys
+```
+
+
+```text
+az aks create
+      |
+      v
+Azure provisions
+      |
+      +── Managed Control Plane
+      |
+      +── Node Pool
+              |
+              └── Worker Node
+```
+
+⚠️ **Important:** AKS can create billable resources. Always check your current Azure pricing and selected VM/node configuration, and clean up the lab afterward.
+
+### --------Done Creating the cluster from command line-------------
+---
+
+### Step-12: AKS vs ACI vs Container Apps
 
 | Feature                 | ACI              | Container Apps               | AKS                              |
 | ----------------------- | ---------------- | ---------------------------- | -------------------------------- |
@@ -572,7 +565,7 @@ KUBERNETES ☸️
 
 ---
 
-# 32. 💰 Important Cleanup Section
+### Step-13: 💰 Important Cleanup Section
 
 First delete the application resources:
 
