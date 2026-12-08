@@ -584,12 +584,25 @@ az group delete \
   --no-wait
 ```
 
-⚠️ Warn :
-
-> **Only delete the resource group if it contains no resources you want to keep.**
-
-This is especially important because AKS and its supporting infrastructure can generate charges.
-
 ---
+## Some important command we use in this demo
+
+### Increase the pod
+```sh
+kubectl scale deployment/nginx-deployment --replicas=3
+```
+### Update the image
+```sh
+kubectl set image deployment/nginx-deployment nginx=nginxdemos/hello:plain-text
+```
+### Rollback the image
+```sh
+kubectl rollout undo deployment/nginx-deployment 
+```
+### Get the container name
+```sh
+kubectl get deployment nginx-deployment -o jsonpath='{.spec.template.spec.containers[*].name}'
+```
+
 
 
