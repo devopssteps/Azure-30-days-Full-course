@@ -1,6 +1,6 @@
 # Day-22: Azure Kubernetes Service (AKS)
 
-## Hands-On Project
+# Hands-On Project
 
 ```text
 Azure Portal / Azure CLI
