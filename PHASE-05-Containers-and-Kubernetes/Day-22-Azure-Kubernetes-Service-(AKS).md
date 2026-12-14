@@ -589,7 +589,10 @@ az group delete \
 
 ---
 ## Some important command we use in this demo
-
+### 
+```sh
+docker run -d --name azure-quiz -p 8080:3000 azure-nodejs-quiz:1.0
+```
 ### Increase the pod
 ```sh
 kubectl scale deployment/nginx-deployment --replicas=3
