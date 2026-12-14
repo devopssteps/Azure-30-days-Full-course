@@ -710,4 +710,67 @@ Azure Portal / Azure CLI
 
 # 18. Hands-On Part 1 — Prerequisites
 
+We need:
+
+* Azure subscription
+* Azure CLI
+* `kubectl`
+
+Check Azure CLI:
+
+```bash
+az version
+```
+
+Login:
+
+```bash
+az login
+```
+
+Check `kubectl`:
+
+```bash
+kubectl version --client
+```
+
+If `kubectl` is not installed, install it using the Azure CLI:
+
+```bash
+az aks install-cli
+```
+
+Then verify:
+
+```bash
+kubectl version --client
+```
+
+---
+
+# 19. Hands-On Part 2 — Register Required Provider
+
+For a new subscription, Kubernetes-related Azure resource providers may need to be registered.
+
+```bash
+az provider register --namespace Microsoft.ContainerService
+```
+
+Check:
+
+```bash
+az provider show \
+  --namespace Microsoft.ContainerService \
+  --query registrationState \
+  --output table
+```
+
+You will also register networking support for our environment:
+
+```bash
+az provider register --namespace Microsoft.Network
+```
+
+---
+
 
