@@ -124,24 +124,6 @@ For complex production container platforms requiring:
 * Advanced networking
 * Large microservice architectures
 
-you would generally consider **AKS** or other Azure container platforms.
-
-And this gives you a natural transition:
-
-```text
-ACI
- ↓
-Simple Container
- ↓
-Azure Container Apps
- ↓
-Managed Application Platform
- ↓
-AKS
- ↓
-Kubernetes
-```
-
 ---
 # 6. ACI Architecture
 
