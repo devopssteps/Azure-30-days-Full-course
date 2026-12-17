@@ -951,5 +951,27 @@ Then:
 > Provides a higher-level managed application platform for containers.
 
 ---
+## Method 1: Update in-place via Portal UI (Export & Redeploy Template)
+
+This method updates your existing container group directly in the browser without deleting it first:
+ * 1. Open your Container Instances resource in the Azure Portal.
+ * 2. In the left-hand menu, scroll down to Automation and click Export template.
+ * 3. Click Deploy at the top of the template screen.
+ * 4. Click Edit template to open the JSON editor in your browser.
+ * 5. Press Ctrl + F (or Cmd + F), search for image1:v1, and change it to image1:v2.
+ * 6. Click Save at the top of the editor.
+ * 7. Select your existing Resource group, enter your ACR password if prompted, and click Review + create -> Create.
+  
+## Methods 2: from command line
+```sh
+az container create \
+  --resource-group <your-resource-group> \
+  --name <your-aci-name> \
+  --image <your-acr-name>.azurecr.io/image1:v2 \
+  --registry-login-server <your-acr-name>.azurecr.io \
+  --registry-username <acr-admin-username> \
+  --registry-password <acr-admin-password> \
+  --ports 80
+```
 
 
