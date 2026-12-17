@@ -954,13 +954,13 @@ Then:
 ## Method 1: Update in-place via Portal UI (Export & Redeploy Template)
 
 This method updates your existing container group directly in the browser without deleting it first:
- * 1. Open your Container Instances resource in the Azure Portal.
- * 2. In the left-hand menu, scroll down to Automation and click Export template.
- * 3. Click Deploy at the top of the template screen.
- * 4. Click Edit template to open the JSON editor in your browser.
- * 5. Press Ctrl + F (or Cmd + F), search for image1:v1, and change it to image1:v2.
- * 6. Click Save at the top of the editor.
- * 7. Select your existing Resource group, enter your ACR password if prompted, and click Review + create -> Create.
+   1. Open your Container Instances resource in the Azure Portal.
+   2. In the left-hand menu, scroll down to Automation and click Export template.
+   3. Click Deploy at the top of the template screen.
+   4. Click Edit template to open the JSON editor in your browser.
+   5. Press Ctrl + F (or Cmd + F), search for image1:v1, and change it to image1:v2.
+   6. Click Save at the top of the editor.
+   7. Select your existing Resource group, enter your ACR password if prompted, and click Review + create -> Create.
   
 ## Methods 2: from command line
 ```sh
