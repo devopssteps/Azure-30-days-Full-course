@@ -722,7 +722,7 @@ For today's lab, however, use **one container** to keep the deployment simple.
 
 ---
 
-### 28. ACI vs ACR — Students Must Understand This
+### 28. ACI vs ACR 
 
 ### ACR
 
@@ -756,8 +756,6 @@ Simple memory trick:
 Or:
 
 > **ACR stores. ACI runs.**
-
-Put this on screen:
 
 ```text
 ACR = STORE 📦
