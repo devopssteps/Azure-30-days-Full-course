@@ -1,5 +1,5 @@
 # Day-22: Azure Kubernetes Service (AKS) — Complete Lesson
-
+a
 ## Azure Kubernetes Service (AKS) is a cloud service from Microsoft that automatically deploys, scales, and manages containerized apps so you don't have to maintain the underlying servers.
 
 ```text
