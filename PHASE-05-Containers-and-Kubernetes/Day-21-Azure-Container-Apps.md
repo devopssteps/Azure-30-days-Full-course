@@ -1,6 +1,7 @@
 # Day-21: Azure Container Apps
 
-# 1. 🔥 Start With a Strong Hook
+# 1. Steps to deploy container to Azure Container APp
+
 ```text
 Docker Image
      ↓
