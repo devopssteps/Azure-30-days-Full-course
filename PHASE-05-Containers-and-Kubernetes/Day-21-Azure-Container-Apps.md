@@ -93,8 +93,6 @@ Container Apps provides application-level features around:
 
 # 4. Azure Container Apps Architecture
 
-Use this architecture slide:
-
 ```text
                          INTERNET
                             |
