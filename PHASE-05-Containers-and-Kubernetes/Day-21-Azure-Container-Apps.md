@@ -613,8 +613,6 @@ Region:
 East US
 ```
 
-Explain:
-
 ```text
 Azure
  |
@@ -736,8 +734,6 @@ ENVIRONMENT=Production
 VERSION=1.0
 ```
 
-Explain again:
-
 ```text
 Application Image
        +
@@ -745,8 +741,6 @@ Environment Configuration
        =
 Running Application
 ```
-
-This is particularly useful because the same image can be deployed into:
 
 ```text
 Development
@@ -777,7 +771,7 @@ Min replicas = 0
 Max replicas = 3
 ```
 
-For a predictable beginner demo, however, we will starting with:
+We will starting with:
 
 ```text
 Min = 1
@@ -785,8 +779,6 @@ Max = 3
 ```
 
 scale-to-zero separately.
-
-This prevents the application from appearing unavailable during the initial demonstration because of cold-start behavior.
 
 ---
 # 25. Step 11 — Create the Application
@@ -846,8 +838,6 @@ NGINX
 
 ---
 # 27. 🔥 Step 13 — Revision Hands-On
-
-Now make the demo much more interesting.
 
 Change your HTML:
 
@@ -1051,8 +1041,6 @@ When traffic arrives:
  ↓
 3
 ```
-
-This is one of the most attractive features for intermittent workloads.
 
 > "Scale-to-zero is not appropriate for every application. If you need consistently low latency, keeping at least one replica running may be preferable."
 
