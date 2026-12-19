@@ -177,7 +177,7 @@ A specific application running inside the environment.
 Example:
 
 ```text
-Environment
+Container App
      |
      +---- my-web-app
 ```
