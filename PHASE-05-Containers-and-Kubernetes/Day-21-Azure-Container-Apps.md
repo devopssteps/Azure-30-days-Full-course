@@ -387,7 +387,7 @@ Application serves request
 
 This is one reason the platform is attractive for intermittent workloads.
 
-**Important:** Scale-to-zero behavior depends on the application's configured scaling rules and workload type. Don't present it as an automatic guarantee for every Container App configuration.
+**Important:** Scale-to-zero behavior depends on the application's configured scaling rules and workload type. Don't think it as an automatic guarantee for every Container App configuration.
 
 ---
 
