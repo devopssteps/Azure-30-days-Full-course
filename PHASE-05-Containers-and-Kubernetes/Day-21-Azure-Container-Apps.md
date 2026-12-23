@@ -25,7 +25,7 @@
              +----------+----------+
              |                     |
              v                     v
-        Revision V1            Revision V2
+        Revision V1            Revision V1
              |                     |
              +----------+----------+
                         |
