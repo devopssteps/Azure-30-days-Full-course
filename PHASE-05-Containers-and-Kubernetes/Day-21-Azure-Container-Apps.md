@@ -456,7 +456,7 @@ Use secrets for sensitive configuration should use **Container Apps secrets / ap
              +----------+----------+
              |                     |
              v                     v
-        Revision V1            Revision V2
+        Revision V1            Revision V1
              |                     |
              +----------+----------+
                         |
