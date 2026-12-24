@@ -803,8 +803,6 @@ az aks create \
   --generate-ssh-keys
 ```
 
-During your recording, explain that:
-
 ```text
 az aks create
       |
