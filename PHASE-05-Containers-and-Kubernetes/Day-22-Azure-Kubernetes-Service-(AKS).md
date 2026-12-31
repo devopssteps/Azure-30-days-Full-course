@@ -1238,7 +1238,7 @@ KUBERNETES ☸️
 
 ---
 
-# 32. 💰 Important Cleanup Section
+# 32. Important Cleanup Section
 
 First delete the application resources:
 
